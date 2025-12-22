@@ -55,17 +55,16 @@ pip install -r requirements.txt
 ```
 
 ### Training
-```bash
-# Basic training with local data
-python code/run.py swin-unet --train-dir ./data --n_epochs 100
+1. **Update the dataset path** in [run.sh](run.sh):
+   ```bash
+   TRAIN_DIR="/path/to/your/dataset"  # Update this path to your dataset location
+   ```
 
-# Training with custom directory path
-python code/run.py swin-unet --train-dir "../../../../scratch/agupt344/siim-acr-pneumothorax" --n_epochs 100
-
-# Or use the script (update run.sh with your path)
-chmod +x run.sh
-./run.sh
-```
+2. **Run the training script**:
+   ```bash
+   chmod +x run.sh
+   ./run.sh
+   ```
 
 ### Monitoring
 ```bash
@@ -88,19 +87,13 @@ tensorboard --logdir tensorboard/
 - `--loss`: Loss function (bce, dice, mixed, focal, twersky, f1, patch-f1)
 - `--model-type`: For swin-unet - `small` or `base`
 
-### Example Commands
-```bash
-# Quick training with local data
-python code/run.py swin-unet --train-dir ./data
-
-# Training with custom directory
-python code/run.py swin-unet --train-dir "/path/to/your/dataset"
-
-# Custom configuration with scratch directory
-python code/run.py swin-unet \
-  --train-dir "../../../../scratch/agupt344/siim-acr-pneumothorax" \
-  --loss mixed --n_epochs 200 --batch_size 16
-```
+### Configuration Options
+Edit the variables in [run.sh](run.sh) to customize training:
+- `TRAIN_DIR`: Path to dataset directory
+- `N_EPOCHS`: Number of training epochs (default: 350)
+- `BATCH_SIZE`: Batch size (default: 8)
+- `LOSS`: Loss function (default: mixed)
+- `SAVE_DIR`: Model save directory (default: run/)
 
 ## 📈 Results
 - **Dice Score**: 0.8410
