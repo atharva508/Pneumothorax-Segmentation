@@ -35,11 +35,20 @@ cd data && unzip pneumothorax-chest-xray-images-and-masks.zip
 
 ## 🚀 Quick Start
 
+### Prerequisites
+- Python 3.8+
+- Conda (recommended)
+- CUDA-capable GPU (recommended)
+
 ### Installation
 ```bash
 # Clone repository
-git clone <your-repo-url>
-cd pneumothorax-segmentation
+git clone https://github.com/atharva508/Pneumothorax-Segmentation
+cd Pneumothorax-Segmentation
+
+# Create conda environment
+conda create -n pneumothorax python=3.8
+conda activate pneumothorax
 
 # Install dependencies
 pip install -r requirements.txt
