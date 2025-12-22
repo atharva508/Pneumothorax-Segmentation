@@ -56,10 +56,13 @@ pip install -r requirements.txt
 
 ### Training
 ```bash
-# Basic training
+# Basic training with local data
 python code/run.py swin-unet --train-dir ./data --n_epochs 100
 
-# Or use the script
+# Training with custom directory path
+python code/run.py swin-unet --train-dir "../../../../scratch/agupt344/siim-acr-pneumothorax" --n_epochs 100
+
+# Or use the script (update run.sh with your path)
 chmod +x run.sh
 ./run.sh
 ```
@@ -74,22 +77,29 @@ tensorboard --logdir tensorboard/
 ### Available Models
 - `swin-unet`: Swin Transformer U-Net (recommended)
 - `unet`: Standard U-Net
-- `baseline-*`: Various baseline models
+- `baseline-svc`: SVM classifier baseline
+- `baseline-unet`: Vanilla U-Net baseline  
+- `baseline-patch-cnn`: Patch-based CNN baseline
 
 ### Key Arguments
 - `--train-dir`: Path to dataset directory
 - `--n_epochs`: Number of training epochs (default: 100)
 - `--batch_size`: Batch size (default: 8)
-- `--loss`: Loss function (bce, dice, mixed, focal, etc.)
+- `--loss`: Loss function (bce, dice, mixed, focal, twersky, f1, patch-f1)
 - `--model-type`: For swin-unet - `small` or `base`
 
 ### Example Commands
 ```bash
-# Quick training
+# Quick training with local data
 python code/run.py swin-unet --train-dir ./data
 
-# Custom configuration
-python code/run.py swin-unet --train-dir ./data --loss mixed --n_epochs 200 --batch_size 16
+# Training with custom directory
+python code/run.py swin-unet --train-dir "/path/to/your/dataset"
+
+# Custom configuration with scratch directory
+python code/run.py swin-unet \
+  --train-dir "../../../../scratch/agupt344/siim-acr-pneumothorax" \
+  --loss mixed --n_epochs 200 --batch_size 16
 ```
 
 ## 📈 Results
@@ -101,11 +111,16 @@ python code/run.py swin-unet --train-dir ./data --loss mixed --n_epochs 200 --ba
 ```
 ├── code/
 │   ├── models/          # Model implementations
+│   │   ├── baselines/   # Baseline models
+│   │   ├── encoders/    # Encoder architectures
+│   │   ├── decoders/    # Decoder architectures
+│   │   └── losses/      # Loss functions
+│   ├── notebooks/       # Jupyter analysis notebooks
 │   ├── run.py          # Main training script
-│   └── ...
-├── notebooks/          # Jupyter analysis notebooks
+│   └── pneumothorax_dataset.py  # Dataset implementation
 ├── requirements.txt    # Dependencies
-└── run.sh             # Training script
+├── run.sh             # Training script
+└── tensorboard/       # Training logs
 ```
 
 ## 📄 License
