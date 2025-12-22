@@ -93,8 +93,8 @@ python code/run.py swin-unet --train-dir ./data --loss mixed --n_epochs 200 --ba
 ```
 
 ## 📈 Results
-- **Dice Score**: ~0.85-0.90
-- **IoU**: ~0.75-0.85  
+- **Dice Score**: 0.8410
+- **IoU**: 0.819 
 - **Training Time**: 6-12 hours (GPU dependent)
 
 ## 📁 Project Structure
@@ -111,7 +111,7 @@ python code/run.py swin-unet --train-dir ./data --loss mixed --n_epochs 200 --ba
 ## 📄 License
 MIT License - see LICENSE file for details.
 
-## 🙏 Acknowledgments
+## Acknowledgments
 - [Swin Transformer](https://arxiv.org/abs/2103.14030)
 - [U-Net Architecture](https://arxiv.org/abs/1505.04597)
 - Kaggle pneumothorax dataset contributors
