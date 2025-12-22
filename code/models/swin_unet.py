@@ -10,7 +10,7 @@ from dataset import OptimizedImageDataset
 from PIL import Image
 import torch
 import torch.nn as nn
-from pneumothorax_dataset import create_swin_dataloaders, SimplePneumothoraxDataset
+from code.models.pneumothorax_dataset import create_swin_dataloaders, SimplePneumothoraxDataset
 from transformers import get_cosine_schedule_with_warmup
 
 from .losses.dice_loss import BinaryDiceLoss

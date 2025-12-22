@@ -30,18 +30,50 @@ The core model combines:
 
 ## 📊 Dataset
 
-The project uses the SIIM-ACR Pneumothorax Segmentation dataset:
-- **Images**: 1024×1024 chest X-ray images
-- **Masks**: Binary segmentation masks for pneumothorax regions
-- **Format**: PNG images with organized directory structure
+### Download Dataset
 
-### Dataset Structure
+This project uses the Pneumothorax Chest X-ray Images and Masks dataset from Kaggle:
+
+**Dataset URL**: https://www.kaggle.com/datasets/vbookshelf/pneumothorax-chest-xray-images-and-masks
+
+#### Download Instructions
+
+1. **Install Kaggle API** (if not already installed):
+```bash
+pip install kaggle
+```
+
+2. **Setup Kaggle API credentials**:
+   - Go to your Kaggle account settings: https://www.kaggle.com/account
+   - Create a new API token (downloads `kaggle.json`)
+   - Place the file in your home directory: `~/.kaggle/kaggle.json`
+   - Set permissions: `chmod 600 ~/.kaggle/kaggle.json`
+
+3. **Download the dataset**:
+```bash
+# Create data directory
+mkdir -p data
+
+# Download and extract dataset
+kaggle datasets download -d vbookshelf/pneumothorax-chest-xray-images-and-masks -p data
+cd data
+unzip pneumothorax-chest-xray-images-and-masks.zip
+```
+
+4. **Verify dataset structure**:
+After extraction, your data directory should contain:
 ```
 data/
 ├── png_images/           # Original chest X-ray images
 ├── png_masks/           # Pneumothorax segmentation masks
-└── annotations/         # Additional metadata (if available)
+└── [additional files]    # Any extra metadata or documentation
 ```
+
+### Dataset Details
+- **Images**: 1024×1024 chest X-ray images
+- **Masks**: Binary segmentation masks for pneumothorax regions
+- **Format**: PNG images with organized directory structure
+- **Size**: ~1,000 annotated chest X-ray images with corresponding masks
 
 ## 🚀 Quick Start
 
@@ -70,8 +102,8 @@ conda activate pneumothorax
 pip install -r requirements.txt
 ```
 
-4. **Prepare your dataset**
-Place your SIIM-ACR dataset in the expected directory structure or update the paths in the configuration.
+4. **Setup dataset path**
+Update the data directory path in your training scripts to point to the downloaded dataset location (typically `./data/` if following the above instructions).
 
 ### Training
 
